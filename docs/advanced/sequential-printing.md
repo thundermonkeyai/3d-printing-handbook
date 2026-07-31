@@ -1,0 +1,362 @@
+# Sequential Printing
+
+When printing multiple copies of a model, the default behaviour of most slicers is to print every object simultaneously. Each layer is completed across all models before the printer moves to the next layer.
+
+Sequential Printing uses a different approach. Instead of printing every object together, the printer completes one object entirely before moving to the next.
+
+This can improve print reliability, reduce the impact of failures and simplify post-processing. However, it also introduces mechanical constraints that must be carefully considered to avoid collisions between the print head and completed objects.
+
+This chapter explains how Sequential Printing works, when it should be used and the precautions required for safe operation.
+
+---
+
+# Learning Objectives
+
+After completing this chapter you should be able to:
+
+- Understand Sequential Printing.
+- Compare sequential and simultaneous printing.
+- Recognise suitable applications.
+- Understand collision risks.
+- Configure Sequential Printing safely.
+
+---
+
+# What is Sequential Printing?
+
+In Sequential Printing, each model is printed individually.
+
+Instead of this:
+
+```
+Layer 1
+A B C
+
+Layer 2
+A B C
+
+Layer 3
+A B C
+```
+
+the printer completes:
+
+```
+Object A
+
+↓
+
+Object B
+
+↓
+
+Object C
+```
+
+Each object is completely finished before the next begins.
+
+---
+
+# Simultaneous Printing
+
+The standard workflow is sometimes called **Complete Layers**.
+
+Example:
+
+```
+Layer 1
+
+A   B   C
+
+Layer 2
+
+A   B   C
+
+Layer 3
+
+A   B   C
+```
+
+Advantages:
+
+- Supports many objects.
+- Efficient travel planning.
+- No clearance restrictions.
+
+Disadvantages:
+
+- A failure may ruin every object.
+- Stringing can occur between parts.
+- Long travel moves increase.
+
+---
+
+# Sequential Printing
+
+Example:
+
+```
+Print A
+
+Finished
+
+↓
+
+Print B
+
+Finished
+
+↓
+
+Print C
+```
+
+Advantages:
+
+- Reduced risk of losing every print.
+- Less travel between objects.
+- Lower chance of stringing.
+- Easier object removal after printing.
+
+---
+
+# Why Use Sequential Printing?
+
+Sequential Printing is useful when:
+
+- Printing several copies of the same part.
+- Printing small batches.
+- Using expensive filament.
+- Printing parts with a high chance of failure.
+- Producing components independently.
+
+If one object fails, the remaining objects may still print successfully.
+
+---
+
+# Collision Risk
+
+The greatest limitation of Sequential Printing is collision.
+
+Once an object has been completed, the print head must move around it without striking it.
+
+Possible collision points include:
+
+- Hotend
+- Cooling fan
+- Toolhead housing
+- Cable chain
+
+If insufficient clearance exists, the printer may knock the completed object over.
+
+---
+
+# Clearance Requirements
+
+The slicer must know the physical dimensions of the print head.
+
+It uses these values to determine whether objects are spaced far enough apart.
+
+If objects are too close:
+
+```
+██ ████ ██
+```
+
+Sequential Printing may be disabled automatically.
+
+---
+
+# Suitable Models
+
+Sequential Printing works well for:
+
+- Calibration cubes
+- Small brackets
+- Clips
+- Storage bins
+- Replacement parts
+- Simple accessories
+
+These objects are generally short enough to avoid collision.
+
+---
+
+# Unsuitable Models
+
+Avoid Sequential Printing for:
+
+- Very tall models.
+- Wide overhangs.
+- Objects with large horizontal features.
+- Prints that exceed the printer's safe clearance envelope.
+
+These increase the likelihood of the toolhead striking a completed print.
+
+---
+
+# Benefits
+
+Sequential Printing provides several advantages.
+
+## Reduced Failure Risk
+
+If one object detaches from the bed:
+
+```
+A ❌
+
+B ✔
+
+C ✔
+```
+
+Only one print is lost.
+
+With simultaneous printing, a detached object can be dragged across the build plate, damaging every model.
+
+---
+
+## Reduced Stringing
+
+Since each object is completed independently, long travel moves between parts are eliminated.
+
+This often results in:
+
+- Less stringing
+- Cleaner surfaces
+- Better cosmetic quality
+
+---
+
+## Easier Inspection
+
+Each finished object can be inspected before the printer begins the next.
+
+This is useful for prototype work where dimensional accuracy is important.
+
+---
+
+# Print Time
+
+Sequential Printing does not always reduce overall print time.
+
+In many cases:
+
+- Total print time is similar.
+- Travel moves are reduced.
+- Startup and finishing movements increase slightly.
+
+The primary advantage is reliability rather than speed.
+
+---
+
+# Bed Layout
+
+Object placement becomes important.
+
+Good layout:
+
+```
+A      B
+
+      C
+```
+
+Poor layout:
+
+```
+ABC
+```
+
+Adequate spacing allows the print head to move safely.
+
+---
+
+# Sequential Printing in Bambu Studio
+
+Bambu Studio supports Sequential Printing for compatible layouts.
+
+Typical workflow:
+
+1. Arrange the models.
+2. Enable Sequential Printing.
+3. Check the collision preview.
+4. Confirm sufficient spacing.
+5. Slice the model.
+6. Review the print order.
+7. Print.
+
+Never ignore collision warnings generated by the slicer.
+
+---
+
+# When Not to Use Sequential Printing
+
+Sequential Printing is generally unnecessary when:
+
+- Printing one object.
+- Printing very tall models.
+- The build plate is densely packed.
+- Clearance warnings appear.
+- Maximum production speed is the priority.
+
+In these situations, simultaneous printing is usually preferable.
+
+---
+
+# Common Mistakes
+
+Avoid:
+
+- Placing objects too close together.
+- Ignoring collision warnings.
+- Printing objects taller than the printer's safe sequential height.
+- Assuming every printer supports Sequential Printing safely.
+- Forgetting that accessories such as cameras or cooling ducts also require clearance.
+
+---
+
+# Best Practices
+
+- Leave generous spacing between objects.
+- Print short objects sequentially whenever possible.
+- Review the slicer's collision simulation before printing.
+- Use Sequential Printing for valuable or difficult parts.
+- Keep the build plate clean to minimise the risk of individual failures.
+
+---
+
+# Troubleshooting
+
+| Problem | Possible Cause | Solution |
+|---------|----------------|----------|
+| Printer refuses Sequential Printing | Objects too close | Increase spacing between models |
+| Toolhead collides with a print | Object exceeds safe clearance | Rearrange the layout or use simultaneous printing |
+| Print detached during second object | Poor bed adhesion | Clean the build plate and improve first-layer adhesion |
+| Unexpected travel path | Incorrect print order | Review the sliced preview before printing |
+| No benefit observed | Simple low-risk print | Sequential Printing may not be necessary |
+
+---
+
+# Summary
+
+Sequential Printing completes one object before beginning the next, reducing the impact of individual print failures and minimising travel between models. Although it introduces important clearance requirements and collision risks, it is an excellent choice for small batches of valuable or failure-prone parts.
+
+When used appropriately and with sufficient spacing between models, Sequential Printing can significantly improve reliability without requiring any changes to the printed design.
+
+---
+
+## Review Questions
+
+1. How does Sequential Printing differ from simultaneous printing?
+2. What is the greatest risk associated with Sequential Printing?
+3. Why can Sequential Printing improve reliability?
+4. Which types of models are best suited to Sequential Printing?
+5. Why should collision warnings never be ignored?
+
+---
+
+## Next Chapter
+
+➡ Printing Large Models
